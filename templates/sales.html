@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h2>Sales Summary</h2>
+  <div class="stat-grid">
+    <div class="stat"><span>Total orders</span><strong>{{ total_orders }}</strong></div>
+    <div class="stat"><span>Total sales</span><strong>₱{{ "%.2f"|format(total_sales) }}</strong></div>
+    <div class="stat"><span>Discounts given</span><strong>₱{{ "%.2f"|format(total_discounts) }}</strong></div>
+    <div class="stat"><span>Best seller</span><strong>{{ best_seller or "-" }}</strong></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Orders by Status</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Status</th><th>Orders</th></tr>
+      {% for status, count in status_counts.items() %}
+      <tr><td>{{ status }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+{% endblock %}

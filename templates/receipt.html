@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card receipt">
+  <h2>Receipt - Order #{{ placed.order_id }}</h2>
+  <p class="hint">{{ placed.created_at.strftime("%b %d, %Y %I:%M %p") }}</p>
+
+  <p><strong>Customer:</strong> {{ placed.customer_name }}<br>
+     <strong>Order type:</strong> {{ placed.order_type }}<br>
+     <strong>Payment:</strong> {{ placed.payment_method }}<br>
+     <strong>Status:</strong> <span class="badge badge-{{ placed.status | lower }}">{{ placed.status }}</span></p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Item</th><th>Price</th><th>Qty</th><th>Line Total</th></tr>
+      {% for name, qty, unit_price, line_total in placed.lines %}
+      <tr>
+        <td>{{ name }}</td>
+        <td>₱{{ "%.2f"|format(unit_price) }}</td>
+        <td>{{ qty }}</td>
+        <td>₱{{ "%.2f"|format(line_total) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="totals">
+    <p>Subtotal: ₱{{ "%.2f"|format(placed.subtotal) }}</p>
+    {% if placed.discount %}
+    <p>Discount ({{ placed.promo_code }}): -₱{{ "%.2f"|format(placed.discount) }}</p>
+    {% endif %}
+    <p class="grand-total">Total: ₱{{ "%.2f"|format(placed.total) }}</p>
+  </div>
+
+  <div class="button-row no-print">
+    <a href="{{ url_for('orders') }}" class="btn">Track Orders</a>
+    <a href="{{ url_for('home') }}" class="btn btn-outline">New Order</a>
+  </div>
+</section>
+{% endblock %}

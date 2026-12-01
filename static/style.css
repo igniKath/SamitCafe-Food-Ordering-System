@@ -167,3 +167,108 @@ input:focus-visible {
 }
 .flash.success { background: #e8f5e9; border-left: 4px solid #4caf50; }
 .flash.error   { background: #fdeaea; border-left: 4px solid var(--berry); }
+
+
+/* ===== Added for the new features ===== */
+
+/* Navigation (used by the nav in base.html) */
+.site-nav {
+  background: var(--cocoa);
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: .6rem 1rem;
+  border-top: 1px solid rgba(255, 249, 242, .15);
+}
+.site-nav a { color: var(--cream); text-decoration: none; font-weight: 600; }
+.site-nav a:hover { color: var(--berry); }
+
+/* Links styled as buttons */
+a.btn { display: inline-block; text-decoration: none; }
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin-top: .8rem;
+}
+.button-row .btn-outline { margin-top: 0; }
+
+/* Search + filter */
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.filter-form input[type="text"] { flex: 1; min-width: 160px; }
+
+select {
+  padding: .5rem;
+  border: 1px solid #d9c4b3;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--cocoa);
+}
+
+.category-tag { font-size: .8rem; opacity: .7; margin: 0 0 .2rem; }
+.hint { font-size: .9rem; opacity: .75; }
+
+/* Checkout form */
+.stack-form { display: flex; flex-direction: column; gap: .4rem; }
+.stack-form label { font-weight: 600; margin-top: .5rem; }
+.stack-form input[type="text"], .stack-form select { width: 100%; }
+
+/* Receipt */
+.totals { text-align: right; }
+.totals p { margin: .2rem 0; }
+
+/* Status badge + progress steps */
+.badge {
+  display: inline-block;
+  padding: .15rem .7rem;
+  border-radius: 999px;
+  background: var(--berry);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.badge-completed { background: #4caf50; }
+
+.steps {
+  display: flex;
+  gap: .4rem;
+  list-style: none;
+  padding: 0;
+  margin: .8rem 0;
+}
+.steps li {
+  flex: 1;
+  text-align: center;
+  padding: .5rem .2rem;
+  border-radius: 8px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  font-size: .85rem;
+}
+.steps li.done { background: var(--berry); border-color: var(--berry); color: #fff; font-weight: 600; }
+
+/* Sales summary */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.stat {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat span { display: block; font-size: .85rem; opacity: .75; }
+.stat strong { font-size: 1.3rem; color: var(--berry); }
+
+@media print {
+  .site-header, .site-nav, .no-print { display: none; }
+}

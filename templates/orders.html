@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h2>Order Tracker</h2>
+  {% if not orders %}
+    <p class="empty">No orders yet.</p>
+    <a href="{{ url_for('home') }}" class="btn">Back to Menu</a>
+  {% endif %}
+</section>
+
+{% for o in orders %}
+<section class="card">
+  <h2>Order #{{ o.order_id }} - {{ o.customer_name }}</h2>
+  <p class="hint">{{ o.order_type }} · {{ o.payment_method }} · ₱{{ "%.2f"|format(o.total) }}</p>
+
+  <ol class="steps">
+    {% for s in statuses %}
+    <li class="{% if loop.index0 <= statuses.index(o.status) %}done{% endif %}">{{ s }}</li>
+    {% endfor %}
+  </ol>
+
+  <div class="button-row">
+    <a href="{{ url_for('receipt', order_id=o.order_id) }}" class="btn btn-outline">Receipt</a>
+    {% if o.status != statuses[-1] %}
+    <form action="{{ url_for('advance', order_id=o.order_id) }}" method="POST">
+      <button type="submit" class="btn">Mark as {{ statuses[statuses.index(o.status) + 1] }}</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

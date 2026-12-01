@@ -6,6 +6,26 @@
 <!-- MENU -->
 <section class="card">
   <h2>Our Menu</h2>
+
+  <form method="GET" action="{{ url_for('home') }}" class="filter-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search the menu..."
+           aria-label="Search the menu">
+    <select name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn">Search</button>
+    {% if q or selected_category %}
+    <a href="{{ url_for('home') }}" class="btn btn-outline">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if not menu %}
+    <p class="empty">No items match your search.</p>
+  {% endif %}
+
   <div class="menu-grid">
     {% for item in menu %}
     <div class="menu-card{% if not item.available %} sold-out{% endif %}">
@@ -14,6 +34,7 @@
            onerror="this.onerror=null; this.src='{{ fallback_img }}'">
 
       <h3>{{ item.name }}</h3>
+      <p class="category-tag">{{ item.category }}</p>
       <p class="price">₱{{ "%.2f"|format(item.price) }}</p>
 
       {% if not item.available %}
@@ -31,47 +52,18 @@
   </div>
 </section>
 
-<!-- CART -->
+<!-- CART SUMMARY -->
 <section class="card">
   <h2>Your Order</h2>
 
   {% if order.items %}
-  <div class="table-wrap">
-    <table>
-      <tr>
-        <th>Item</th>
-        <th>Price</th>
-        <th>Qty</th>
-        <th>Line Total</th>
-        <th></th>
-      </tr>
-      {% for item, qty, line_total in order.get_lines() %}
-      <tr>
-        <td>
-          <img src="{{ url_for('static', filename='images/' + item.image) }}"
-               alt="{{ item.name }}" class="cart-thumb"
-               onerror="this.onerror=null; this.src='{{ fallback_img }}'">
-          {{ item.name }}
-        </td>
-        <td>₱{{ "%.2f"|format(item.price) }}</td>
-        <td>{{ qty }}</td>
-        <td>₱{{ "%.2f"|format(line_total) }}</td>
-        <td>
-          <form action="{{ url_for('remove', item_id=item.item_id) }}" method="POST">
-            <button type="submit" class="btn-small">Remove</button>
-          </form>
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-  </div>
-
-  <p class="grand-total">Grand Total: ₱{{ "%.2f"|format(order.calculate_total()) }}</p>
-
-  <form action="{{ url_for('reset') }}" method="POST">
-    <button type="submit" class="btn btn-outline">Clear Order</button>
-  </form>
-
+    {% set total_qty = order.get_lines() | map(attribute=1) | sum %}
+    <p>{{ total_qty }} item{{ "s" if total_qty != 1 }} in your order.</p>
+    <p class="grand-total">Total: ₱{{ "%.2f"|format(order.calculate_total()) }}</p>
+    <div class="button-row">
+      <a href="{{ url_for('cart') }}" class="btn btn-outline">View Cart</a>
+      <a href="{{ url_for('checkout') }}" class="btn">Checkout</a>
+    </div>
   {% else %}
     <p class="empty">Your order is empty. Pick something from the menu above.</p>
   {% endif %}
